@@ -320,18 +320,18 @@ export function AdminDashboard({
 
       {activeTab === "overview" && (
         <>
-          <section className="rounded-[24px] bg-white border-2 border-[#E7DBFF] p-5 sm:p-6">
+          <section className="rounded-3xl bg-white border-2 border-[#E7DBFF] p-5 sm:p-6">
             <h2 className="text-[24px] font-extrabold tracking-[-0.045em] mb-4">
               Check-ins this week
             </h2>
-            <div className="flex items-end gap-2 sm:gap-4 h-[150px]" aria-label="Weekly check-in bar chart">
+            <div className="flex items-end gap-2 sm:gap-4 h-37.5" aria-label="Weekly check-in bar chart">
               {data.weeklyAttendance.map((bar) => {
                 const heightPx = Math.max(12, Math.round((bar.count / maxChartCount) * 105));
                 return (
                   <div key={bar.dayLabel} className="flex-1 flex flex-col justify-end items-center gap-1.5">
                     <span className="text-[14px] font-extrabold">{bar.count}</span>
                     <div
-                      className="w-full rounded-[12px] transition-all"
+                      className="w-full rounded-xl transition-all"
                       style={{ height: `${heightPx}px`, backgroundColor: bar.color }}
                       title={`${bar.dayLabel}: ${bar.count} check-ins`}
                     />
@@ -447,7 +447,7 @@ export function AdminDashboard({
                           [plan.id]: { ...draft, priceInr: Number(e.target.value) },
                         }))
                       }
-                      className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                      className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
                     />
                   </label>
                   <label className="text-[14px] font-semibold">
@@ -461,7 +461,7 @@ export function AdminDashboard({
                           [plan.id]: { ...draft, durationDays: Number(e.target.value) },
                         }))
                       }
-                      className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                      className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
                     />
                   </label>
                   <label className="text-[14px] font-semibold">
@@ -475,7 +475,7 @@ export function AdminDashboard({
                           [plan.id]: { ...draft, ptSessions: Number(e.target.value) },
                         }))
                       }
-                      className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                      className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
                     />
                   </label>
                   <label className="text-[14px] font-semibold">
@@ -489,7 +489,7 @@ export function AdminDashboard({
                           [plan.id]: { ...draft, freezeDays: Number(e.target.value) },
                         }))
                       }
-                      className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                      className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
                     />
                   </label>
                 </div>
@@ -514,19 +514,19 @@ export function AdminDashboard({
             <form onSubmit={handleAddStaff} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="flex flex-col gap-1">
                 <label htmlFor="st-name" className="text-[14px] font-semibold">Full name</label>
-                <input id="st-name" required value={staffName} onChange={(e) => setStaffName(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                <input id="st-name" required value={staffName} onChange={(e) => setStaffName(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
               </div>
               <div className="flex flex-col gap-1">
                 <label htmlFor="st-phone" className="text-[14px] font-semibold">Phone</label>
-                <input id="st-phone" type="tel" required value={staffPhone} onChange={(e) => setStaffPhone(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                <input id="st-phone" type="tel" required value={staffPhone} onChange={(e) => setStaffPhone(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
               </div>
               <div className="flex flex-col gap-1">
                 <label htmlFor="st-email" className="text-[14px] font-semibold">Email</label>
-                <input id="st-email" type="email" value={staffEmail} onChange={(e) => setStaffEmail(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                <input id="st-email" type="email" value={staffEmail} onChange={(e) => setStaffEmail(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
               </div>
               <div className="flex flex-col gap-1">
                 <label htmlFor="st-role" className="text-[14px] font-semibold">Role</label>
-                <select id="st-role" value={staffRole} onChange={(e) => setStaffRole(e.target.value as "front_desk" | "trainer" | "admin")} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white">
+                <select id="st-role" value={staffRole} onChange={(e) => setStaffRole(e.target.value as "front_desk" | "trainer" | "admin")} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white">
                   <option value="front_desk">Front Desk</option>
                   <option value="trainer">Trainer</option>
                   <option value="admin">Admin</option>
@@ -534,7 +534,7 @@ export function AdminDashboard({
               </div>
               <div className="flex flex-col gap-1 sm:col-span-2">
                 <label htmlFor="st-shift" className="text-[14px] font-semibold">Shift label</label>
-                <input id="st-shift" value={staffShift} onChange={(e) => setStaffShift(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                <input id="st-shift" value={staffShift} onChange={(e) => setStaffShift(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
               </div>
               <div className="sm:col-span-3">
                 <button type="submit" disabled={busy} className="btn-pill bg-[#FF7A2F] border-2 border-[#FF7A2F] text-[#24103F]">
@@ -547,7 +547,7 @@ export function AdminDashboard({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {data.staff.map((member) => (
-              <section key={member.id} className="rounded-[24px] bg-white border-2 border-[#E7DBFF] p-5 flex flex-col gap-3">
+              <section key={member.id} className="rounded-3xl bg-white border-2 border-[#E7DBFF] p-5 flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="text-[20px] font-extrabold">{member.fullName}</h3>
@@ -571,7 +571,7 @@ export function AdminDashboard({
                 {member.role !== "admin" ? (
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     {PERMISSION_LABELS.map((perm) => (
-                      <label key={perm.key} className="flex items-center gap-2 text-[13px] font-semibold min-h-[36px] cursor-pointer">
+                      <label key={perm.key} className="flex items-center gap-2 text-[13px] font-semibold min-h-9 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={member.permissions[perm.key]}
@@ -663,7 +663,7 @@ export function AdminDashboard({
                         accessRule: e.target.value as "block_expired" | "warn_only" | "grace_3d",
                       }))
                     }
-                    className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                    className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
                   >
                     <option value="block_expired">Block expired plans & alert front desk</option>
                     <option value="warn_only">Allow entry with front desk warning</option>
@@ -671,7 +671,7 @@ export function AdminDashboard({
                   </select>
                 </label>
 
-                <label className="flex items-center gap-3 min-h-[44px] text-[14px] font-semibold cursor-pointer">
+                <label className="flex items-center gap-3 min-h-11 text-[14px] font-semibold cursor-pointer">
                   <input
                     type="checkbox"
                     checked={settingsForm.faceLivenessRequired}
@@ -697,7 +697,7 @@ export function AdminDashboard({
                         faceMinConfidence: Number(e.target.value),
                       }))
                     }
-                    className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                    className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
                   />
                 </label>
 
@@ -729,13 +729,13 @@ export function AdminDashboard({
                   placeholder="Reader name"
                   value={devName}
                   onChange={(e) => setDevName(e.target.value)}
-                  className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                  className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white"
                 />
                 <select
                   aria-label="Reader type"
                   value={devType}
                   onChange={(e) => setDevType(e.target.value as "network_reader" | "usb_hid" | "web_nfc" | "face_kiosk")}
-                  className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                  className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white"
                 >
                   <option value="network_reader">Network reader</option>
                   <option value="usb_hid">USB HID reader</option>
@@ -748,7 +748,7 @@ export function AdminDashboard({
                   placeholder="Location"
                   value={devLocation}
                   onChange={(e) => setDevLocation(e.target.value)}
-                  className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                  className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white"
                 />
                 <button type="submit" disabled={busy} className="btn-pill border-2 border-[#24103F] sm:col-span-3 justify-self-start">
                   <Wifi className="w-4 h-4" aria-hidden="true" />
@@ -756,7 +756,7 @@ export function AdminDashboard({
                 </button>
               </form>
               {generatedKey && (
-                <div className="rounded-[16px] bg-[#24103F] text-white p-3 text-[13px] font-semibold">
+                <div className="rounded-2xl bg-[#24103F] text-white p-3 text-[13px] font-semibold">
                   Network reader API key (copy now): <code>{generatedKey}</code>
                 </div>
               )}
@@ -819,7 +819,7 @@ export function AdminDashboard({
               <input
                 value={settingsForm.gymName}
                 onChange={(e) => setSettingsForm((s) => ({ ...s, gymName: e.target.value }))}
-                className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
               />
             </label>
             <label className="text-[14px] font-semibold">
@@ -827,7 +827,7 @@ export function AdminDashboard({
               <input
                 value={settingsForm.phone}
                 onChange={(e) => setSettingsForm((s) => ({ ...s, phone: e.target.value }))}
-                className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
               />
             </label>
             <label className="text-[14px] font-semibold sm:col-span-2">
@@ -835,7 +835,7 @@ export function AdminDashboard({
               <input
                 value={settingsForm.address}
                 onChange={(e) => setSettingsForm((s) => ({ ...s, address: e.target.value }))}
-                className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
               />
             </label>
             <label className="text-[14px] font-semibold">
@@ -843,7 +843,7 @@ export function AdminDashboard({
               <input
                 value={settingsForm.weekdayHours}
                 onChange={(e) => setSettingsForm((s) => ({ ...s, weekdayHours: e.target.value }))}
-                className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
               />
             </label>
             <label className="text-[14px] font-semibold">
@@ -851,7 +851,7 @@ export function AdminDashboard({
               <input
                 value={settingsForm.sundayHours}
                 onChange={(e) => setSettingsForm((s) => ({ ...s, sundayHours: e.target.value }))}
-                className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
               />
             </label>
             <label className="text-[14px] font-semibold">
@@ -862,7 +862,7 @@ export function AdminDashboard({
                 max="14"
                 value={settingsForm.trialDays}
                 onChange={(e) => setSettingsForm((s) => ({ ...s, trialDays: Number(e.target.value) }))}
-                className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
               />
             </label>
             <label className="text-[14px] font-semibold sm:col-span-2">
@@ -870,7 +870,7 @@ export function AdminDashboard({
               <input
                 value={settingsForm.tagline}
                 onChange={(e) => setSettingsForm((s) => ({ ...s, tagline: e.target.value }))}
-                className="mt-1 min-h-[44px] w-full rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="mt-1 min-h-11 w-full rounded-xl border border-[#6b7194] px-3 bg-white"
               />
             </label>
             <div className="sm:col-span-2">

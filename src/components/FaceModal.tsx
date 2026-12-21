@@ -229,7 +229,7 @@ function FaceModalInner({
       aria-labelledby="face-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#24103F]/75 p-4"
     >
-      <div className="w-full max-w-[500px] rounded-[32px] bg-[#FAF8FF] text-[#24103F] border-2 border-[#24103F] p-6 sm:p-8 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div className="w-full max-w-125 rounded-4xl bg-[#FAF8FF] text-[#24103F] border-2 border-[#24103F] p-6 sm:p-8 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between gap-3">
           <h3 id="face-modal-title" className="text-[24px] font-extrabold tracking-[-0.045em]">
             {mode === "enroll"
@@ -284,7 +284,7 @@ function FaceModalInner({
         )}
 
         {adapterMode === "webcam" ? (
-          <div className="rounded-[24px] bg-[#24103F] overflow-hidden aspect-[4/3] flex items-center justify-center">
+          <div className="rounded-3xl bg-[#24103F] overflow-hidden aspect-4/3 flex items-center justify-center">
             {cameraError ? (
               <p className="p-4 text-center text-[#FFD9C2] text-[14px] font-semibold">
                 {cameraError}
@@ -300,7 +300,7 @@ function FaceModalInner({
             )}
           </div>
         ) : (
-          <div className="rounded-[24px] bg-white border-2 border-[#E7DBFF] p-4 flex flex-col gap-3">
+          <div className="rounded-3xl bg-white border-2 border-[#E7DBFF] p-4 flex flex-col gap-3">
             {mode !== "enroll" && (
               <div className="flex flex-col gap-1">
                 <label htmlFor="sim-face-select" className="font-semibold text-[14px]">
@@ -310,7 +310,7 @@ function FaceModalInner({
                   id="sim-face-select"
                   value={selectedSeed}
                   onChange={(e) => setSelectedSeed(e.target.value)}
-                  className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white text-[#24103F]"
+                  className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white text-[#24103F]"
                 >
                   {DEMO_FACE_IDENTITIES.map((item) => (
                     <option key={item.seed} value={item.seed}>
@@ -321,7 +321,7 @@ function FaceModalInner({
               </div>
             )}
 
-            <label className="flex items-center gap-3 min-h-[44px] cursor-pointer text-[14px] font-semibold">
+            <label className="flex items-center gap-3 min-h-11 cursor-pointer text-[14px] font-semibold">
               <input
                 type="checkbox"
                 checked={simulateSpoof}
@@ -344,7 +344,7 @@ function FaceModalInner({
               onChange={(e) =>
                 setActionMode(e.target.value as "login" | "clock" | "login_and_clock")
               }
-              className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white text-[#24103F]"
+              className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white text-[#24103F]"
             >
               <option value="login">Sign in to dashboard</option>
               <option value="login_and_clock">Sign in and clock in</option>
@@ -370,7 +370,7 @@ function FaceModalInner({
         {statusError && (
           <p
             role="alert"
-            className="rounded-[16px] bg-[#24103F] border-2 border-[#FF7A2F] text-white p-3 text-[14px] font-semibold"
+            className="rounded-2xl bg-[#24103F] border-2 border-[#FF7A2F] text-white p-3 text-[14px] font-semibold"
           >
             {statusError}
           </p>

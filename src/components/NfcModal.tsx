@@ -148,7 +148,7 @@ function NfcModalInner({
       aria-labelledby="nfc-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#24103F]/75 p-4"
     >
-      <div className="w-full max-w-[520px] rounded-[32px] bg-[#FAF8FF] text-[#24103F] border-2 border-[#24103F] p-6 sm:p-8 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div className="w-full max-w-130 rounded-4xl bg-[#FAF8FF] text-[#24103F] border-2 border-[#24103F] p-6 sm:p-8 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between gap-3">
           <h3 id="nfc-modal-title" className="text-[24px] font-extrabold tracking-[-0.045em]">
             {mode === "enroll"
@@ -247,7 +247,7 @@ function NfcModalInner({
               id="demo-nfc-select"
               value={cardUid}
               onChange={(e) => setCardUid(e.target.value)}
-              className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white text-[#24103F]"
+              className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white text-[#24103F]"
             >
               {DEMO_CARDS.map((card) => (
                 <option key={card.uid} value={card.uid}>
@@ -268,7 +268,7 @@ function NfcModalInner({
             value={cardUid}
             onChange={(e) => setCardUid(e.target.value)}
             placeholder="NFC-MEM-1001"
-            className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white text-[#24103F]"
+            className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white text-[#24103F]"
           />
         </div>
 
@@ -283,7 +283,7 @@ function NfcModalInner({
               onChange={(e) =>
                 setActionMode(e.target.value as "login" | "clock" | "login_and_clock")
               }
-              className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white text-[#24103F]"
+              className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white text-[#24103F]"
             >
               <option value="login_and_clock">Sign in and clock in</option>
               <option value="login">Sign in to dashboard</option>
@@ -295,7 +295,7 @@ function NfcModalInner({
         {statusError && (
           <p
             role="alert"
-            className="rounded-[16px] bg-[#24103F] border-2 border-[#FF7A2F] text-white p-3 text-[14px] font-semibold"
+            className="rounded-2xl bg-[#24103F] border-2 border-[#FF7A2F] text-white p-3 text-[14px] font-semibold"
           >
             {statusError}
           </p>

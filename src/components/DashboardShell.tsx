@@ -44,12 +44,12 @@ export function DashboardShell({
       {/* Floating Plum Top Bar (no sidebar!) */}
       <nav
         aria-label="Workspace navigation"
-        className="mx-3 sm:mx-4 mt-4 px-4 py-3 rounded-[32px] bg-[#24103F] text-white flex flex-wrap items-center justify-between gap-3"
+        className="mx-3 sm:mx-4 mt-4 px-4 py-3 rounded-4xl bg-[#24103F] text-white flex flex-wrap items-center justify-between gap-3"
       >
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="min-h-[44px] inline-flex items-center text-[24px] font-extrabold tracking-[-0.045em] text-[#FF7A2F] no-underline hover:no-underline"
+            className="min-h-11 inline-flex items-center text-[24px] font-extrabold tracking-[-0.045em] text-[#FF7A2F] no-underline hover:no-underline"
           >
             IronDesk
           </Link>
@@ -69,7 +69,7 @@ export function DashboardShell({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => onTabChange(tab.id)}
-                  className={`min-h-[44px] px-[18px] rounded-full whitespace-nowrap font-semibold text-[15px] cursor-pointer transition-colors ${
+                  className={`min-h-11 px-4.5 rounded-full whitespace-nowrap font-semibold text-[15px] cursor-pointer transition-colors ${
                     isActive
                       ? "bg-[#FF7A2F] text-[#24103F]"
                       : "bg-transparent text-white hover:bg-white/10"
@@ -85,7 +85,7 @@ export function DashboardShell({
             type="button"
             onClick={handleLogout}
             aria-label="Sign out"
-            className="min-h-[44px] min-w-[44px] px-3.5 rounded-full border-2 border-white/30 text-white hover:bg-white/10 inline-flex items-center justify-center gap-1.5 font-semibold text-[14px] shrink-0 cursor-pointer"
+            className="min-h-11 min-w-11 px-3.5 rounded-full border-2 border-white/30 text-white hover:bg-white/10 inline-flex items-center justify-center gap-1.5 font-semibold text-[14px] shrink-0 cursor-pointer"
           >
             <LogOut className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Sign out</span>
@@ -94,16 +94,16 @@ export function DashboardShell({
       </nav>
 
       {/* Main Content */}
-      <main className="p-4 sm:p-7 flex flex-col gap-4 max-w-[1400px] w-full mx-auto">
+      <main className="p-4 sm:p-7 flex flex-col gap-4 max-w-350 w-full mx-auto">
         {/* Violet Title Banner with Abstract Circles */}
-        <div className="relative overflow-clip rounded-[32px] bg-[#4B1D7A] text-white p-6 sm:p-8">
+        <div className="relative overflow-clip rounded-4xl bg-[#4B1D7A] text-white p-6 sm:p-8">
           <div
             aria-hidden="true"
-            className="absolute -right-[56px] -top-[42px] w-[124px] h-[124px] sm:-right-[30px] sm:-top-[70px] sm:w-[220px] sm:h-[220px] rounded-full bg-[#FF7A2F]"
+            className="absolute -right-14 -top-10.5 w-31 h-31 sm:-right-7.5 sm:-top-17.5 sm:w-55 sm:h-55 rounded-full bg-[#FF7A2F]"
           />
           <div
             aria-hidden="true"
-            className="absolute right-[42px] -bottom-[40px] w-[80px] h-[80px] border-[14px] sm:right-[130px] sm:-bottom-[60px] sm:w-[130px] sm:h-[130px] sm:border-[22px] rounded-full border-[#9BE8C4]"
+            className="absolute right-10.5 -bottom-10 w-20 h-20 border-14 sm:right-32.5 sm:-bottom-15 sm:w-32.5 sm:h-32.5 sm:border-22 rounded-full border-[#9BE8C4]"
           />
           <div className="relative z-10 max-w-[74%] sm:max-w-[65%] flex flex-col gap-1">
             <h1 className="text-[30px] sm:text-[34px] font-extrabold tracking-[-0.045em]">

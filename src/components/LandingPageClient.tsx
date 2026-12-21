@@ -30,7 +30,7 @@ const TRAIN_CARDS = [
       <svg
         aria-hidden="true"
         viewBox="0 0 200 180"
-        className="w-[170px] block mx-auto overflow-visible"
+        className="w-42.5 block mx-auto overflow-visible"
         fill="none"
         strokeLinecap="round"
       >
@@ -50,7 +50,7 @@ const TRAIN_CARDS = [
       <svg
         aria-hidden="true"
         viewBox="0 0 200 180"
-        className="w-[170px] block mx-auto overflow-visible"
+        className="w-42.5 block mx-auto overflow-visible"
         fill="none"
         strokeLinecap="round"
       >
@@ -69,7 +69,7 @@ const TRAIN_CARDS = [
       <svg
         aria-hidden="true"
         viewBox="0 0 200 180"
-        className="w-[170px] block mx-auto overflow-visible"
+        className="w-42.5 block mx-auto overflow-visible"
         fill="none"
         strokeLinecap="round"
       >
@@ -241,18 +241,18 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
         >
           <Link
             href="/"
-            className="min-h-[44px] inline-flex items-center text-[24px] font-extrabold tracking-[-0.045em] text-white no-underline hover:no-underline"
+            className="min-h-11 inline-flex items-center text-[24px] font-extrabold tracking-[-0.045em] text-white no-underline hover:no-underline"
           >
             {settings.gym_name}
           </Link>
           <div className="flex items-center gap-5 sm:gap-7">
-            <a href="#plans" className="hidden sm:inline-flex min-h-[44px] min-w-[44px] justify-center items-center font-semibold text-white hover:underline">
+            <a href="#plans" className="hidden sm:inline-flex min-h-11 min-w-11 justify-center items-center font-semibold text-white hover:underline">
               Plans
             </a>
-            <a href="#visit" className="hidden sm:inline-flex min-h-[44px] min-w-[44px] justify-center items-center font-semibold text-white hover:underline">
+            <a href="#visit" className="hidden sm:inline-flex min-h-11 min-w-11 justify-center items-center font-semibold text-white hover:underline">
               Timings
             </a>
-            <a href="#join" className="hidden sm:inline-flex min-h-[44px] min-w-[44px] justify-center items-center font-semibold text-white hover:underline">
+            <a href="#join" className="hidden sm:inline-flex min-h-11 min-w-11 justify-center items-center font-semibold text-white hover:underline">
               Contact
             </a>
             <Link
@@ -311,7 +311,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
             </div>
           </div>
 
-          <div className="flex-[1_1_320px] max-w-[540px] w-full mx-auto">
+          <div className="flex-[1_1_320px] max-w-135 w-full mx-auto">
             <HeroAbstractArt spinOnScroll />
           </div>
         </div>
@@ -319,7 +319,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
 
       {/* 3. Tilted tangerine band */}
       <div
-        className="bg-[#FF7A2F] text-[#24103F] my-7 -mx-5 py-[18px] px-10 overflow-clip"
+        className="bg-[#FF7A2F] text-[#24103F] my-7 -mx-5 py-4.5 px-10 overflow-clip"
         style={{ transform: "rotate(-1.5deg)" }}
       >
         <h2 className="band-slide-text text-center text-[28px] sm:text-[34px] font-extrabold tracking-[-0.045em] whitespace-nowrap">
@@ -328,14 +328,14 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
       </div>
 
       {/* Main Content */}
-      <main className="flex flex-col gap-7 px-4 sm:px-[6%] py-10 pb-16 max-w-[1320px] mx-auto">
+      <main className="flex flex-col gap-7 px-4 sm:px-[6%] py-10 pb-16 max-w-330 mx-auto">
         {/* 4. Train your way */}
         <h2 className="text-[34px] font-extrabold tracking-[-0.045em]">Train your way</h2>
         <div className="flex flex-wrap items-stretch gap-6">
           {TRAIN_CARDS.map((card) => (
             <article
               key={card.title}
-              className="rise-card flex flex-col gap-3 flex-[1_1_280px] rounded-[32px] p-7 text-[#24103F]"
+              className="rise-card flex flex-col gap-3 flex-[1_1_280px] rounded-4xl p-7 text-[#24103F]"
               style={{
                 backgroundColor: card.bg,
                 transform: `rotate(${card.rotate})`,
@@ -343,7 +343,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
             >
               {card.art}
               <h3 className="text-[24px] font-extrabold tracking-[-0.045em]">{card.title}</h3>
-              <p className="leading-[1.5] font-normal">{card.copy}</p>
+              <p className="leading-normal font-normal">{card.copy}</p>
             </article>
           ))}
         </div>
@@ -354,8 +354,8 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
             Progress, one plate at a time
           </h2>
 
-          <div aria-hidden="true" className="relative h-[220px] overflow-hidden">
-            <div className="absolute left-[3%] right-[3%] top-[104px] h-3 rounded-[6px] bg-white" />
+          <div aria-hidden="true" className="relative h-55 overflow-hidden">
+            <div className="absolute left-[3%] right-[3%] top-26 h-3 rounded-md bg-white" />
             {BARBELL_PLATES.map((plate, i) => (
               <div
                 key={i}
@@ -405,7 +405,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
             return (
               <article
                 key={plan.id}
-                className="rise-card flex flex-col gap-3 flex-[1_1_280px] p-8 rounded-[32px] border-2 border-[#24103F]"
+                className="rise-card flex flex-col gap-3 flex-[1_1_280px] p-8 rounded-4xl border-2 border-[#24103F]"
                 style={{ backgroundColor: themeStyles.bg, color: themeStyles.fg }}
               >
                 <h3 className="text-[24px] font-extrabold tracking-[-0.045em]">{plan.name}</h3>
@@ -440,7 +440,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
         <div className="flex flex-wrap items-stretch gap-6 mt-9">
           <section
             id="visit"
-            className="flex flex-col gap-4 flex-[1_1_320px] rounded-[24px] bg-[#24103F] text-white p-8 scroll-mt-6"
+            className="flex flex-col gap-4 flex-[1_1_320px] rounded-3xl bg-[#24103F] text-white p-8 scroll-mt-6"
           >
             <h2 className="text-[34px] font-extrabold tracking-[-0.045em]">Visit us</h2>
             <div>
@@ -463,7 +463,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
 
           <section
             id="join"
-            className="flex flex-col gap-3 flex-[1_1_320px] rounded-[24px] bg-white border-2 border-[#E7DBFF] text-[#24103F] p-8 scroll-mt-6"
+            className="flex flex-col gap-3 flex-[1_1_320px] rounded-3xl bg-white border-2 border-[#E7DBFF] text-[#24103F] p-8 scroll-mt-6"
           >
             <h2 className="text-[34px] font-extrabold tracking-[-0.045em]">Say hello</h2>
             <p className="text-[15px] text-[#4B1D7A] font-semibold">
@@ -473,7 +473,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
             {submittedResult ? (
               <div
                 role="status"
-                className="rounded-[24px] bg-[#D5F2E3] border-2 border-[#24103F] p-5 flex flex-col gap-3"
+                className="rounded-3xl bg-[#D5F2E3] border-2 border-[#24103F] p-5 flex flex-col gap-3"
               >
                 <div className="flex items-center gap-2 font-extrabold text-[18px]">
                   <CheckCircle2 className="w-6 h-6 shrink-0" aria-hidden="true" />
@@ -507,7 +507,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Aarav Sharma"
-                    className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
+                    className="min-h-11 rounded-xl border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
                   />
                 </div>
 
@@ -522,7 +522,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="98450 12345"
-                    className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
+                    className="min-h-11 rounded-xl border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
                   />
                 </div>
 
@@ -535,7 +535,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
                       id="inq-interest"
                       value={interest}
                       onChange={(e) => setInterest(e.target.value)}
-                      className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
+                      className="min-h-11 rounded-xl border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
                     >
                       <option value="Free trial">
                         Free {settings.trial_days}-day trial pass
@@ -559,7 +559,7 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
+                      className="min-h-11 rounded-xl border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
                     />
                   </div>
                 </div>
@@ -574,14 +574,14 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Morning barbell basics"
-                    className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
+                    className="min-h-11 rounded-xl border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
                   />
                 </div>
 
                 {errorMsg && (
                   <p
                     role="alert"
-                    className="rounded-[12px] bg-[#FFD9C2] border-2 border-[#24103F] px-3 py-2 text-[14px] font-semibold"
+                    className="rounded-xl bg-[#FFD9C2] border-2 border-[#24103F] px-3 py-2 text-[14px] font-semibold"
                   >
                     {errorMsg}
                   </p>

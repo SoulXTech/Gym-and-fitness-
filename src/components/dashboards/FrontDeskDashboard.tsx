@@ -369,7 +369,7 @@ export function FrontDeskDashboard({
       {primaryAlert && (
         <div
           role="alert"
-          className="rounded-[24px] bg-[#24103F] border-[3px] border-[#FF7A2F] text-white p-5 flex flex-wrap items-center justify-between gap-3"
+          className="rounded-3xl bg-[#24103F] border-[3px] border-[#FF7A2F] text-white p-5 flex flex-wrap items-center justify-between gap-3"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-[#FF7A2F] shrink-0 mt-0.5" aria-hidden="true" />
@@ -443,7 +443,7 @@ export function FrontDeskDashboard({
                 aria-label="Select member for desk check-in"
                 value={checkInMemberId}
                 onChange={(e) => setCheckInMemberId(e.target.value)}
-                className="min-h-[44px] flex-1 min-w-[160px] rounded-[12px] border border-[#24103F] px-3 bg-white text-[14px]"
+                className="min-h-11 flex-1 min-w-40 rounded-xl border border-[#24103F] px-3 bg-white text-[14px]"
               >
                 {data.members.map((m) => (
                   <option key={m.userId} value={m.userId}>
@@ -572,7 +572,7 @@ export function FrontDeskDashboard({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search member name, phone, or NFC UID..."
-              className="min-h-[44px] flex-1 min-w-[220px] rounded-[14px] border-2 border-[#E7DBFF] px-4 bg-white"
+              className="min-h-11 flex-1 min-w-55 rounded-[14px] border-2 border-[#E7DBFF] px-4 bg-white"
             />
             {user.permissions.can_register_members && (
               <button
@@ -591,19 +591,19 @@ export function FrontDeskDashboard({
               <form onSubmit={handleRegisterMember} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="flex flex-col gap-1">
                   <label htmlFor="reg-name" className="text-[14px] font-semibold">Full name</label>
-                  <input id="reg-name" required value={regName} onChange={(e) => setRegName(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="reg-name" required value={regName} onChange={(e) => setRegName(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="reg-phone" className="text-[14px] font-semibold">Phone</label>
-                  <input id="reg-phone" type="tel" required value={regPhone} onChange={(e) => setRegPhone(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="reg-phone" type="tel" required value={regPhone} onChange={(e) => setRegPhone(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="reg-email" className="text-[14px] font-semibold">Email (optional)</label>
-                  <input id="reg-email" type="email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="reg-email" type="email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="reg-plan" className="text-[14px] font-semibold">Plan</label>
-                  <select id="reg-plan" value={regPlanId} onChange={(e) => setRegPlanId(Number(e.target.value))} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white">
+                  <select id="reg-plan" value={regPlanId} onChange={(e) => setRegPlanId(Number(e.target.value))} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white">
                     {data.plans.map((p) => (
                       <option key={p.id} value={p.id}>{p.name} ({formatInr(p.priceInr)})</option>
                     ))}
@@ -611,7 +611,7 @@ export function FrontDeskDashboard({
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="reg-trainer" className="text-[14px] font-semibold">Assigned trainer</label>
-                  <select id="reg-trainer" value={regTrainerId} onChange={(e) => setRegTrainerId(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white">
+                  <select id="reg-trainer" value={regTrainerId} onChange={(e) => setRegTrainerId(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white">
                     <option value="">None</option>
                     {data.trainers.map((t) => (
                       <option key={t.id} value={t.id}>{t.fullName}</option>
@@ -620,7 +620,7 @@ export function FrontDeskDashboard({
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="reg-pay" className="text-[14px] font-semibold">Payment method</label>
-                  <select id="reg-pay" value={regPayMethod} onChange={(e) => setRegPayMethod(e.target.value as "UPI" | "Cash" | "Card")} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white">
+                  <select id="reg-pay" value={regPayMethod} onChange={(e) => setRegPayMethod(e.target.value as "UPI" | "Cash" | "Card")} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white">
                     <option value="UPI">UPI</option>
                     <option value="Cash">Cash</option>
                     <option value="Card">Card</option>
@@ -628,15 +628,15 @@ export function FrontDeskDashboard({
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="reg-goal" className="text-[14px] font-semibold">Goal</label>
-                  <input id="reg-goal" value={regGoal} onChange={(e) => setRegGoal(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="reg-goal" value={regGoal} onChange={(e) => setRegGoal(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="reg-age" className="text-[14px] font-semibold">Age</label>
-                  <input id="reg-age" type="number" value={regAge} onChange={(e) => setRegAge(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="reg-age" type="number" value={regAge} onChange={(e) => setRegAge(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="reg-nfc" className="text-[14px] font-semibold">NFC card UID (optional)</label>
-                  <input id="reg-nfc" value={regNfcUid} onChange={(e) => setRegNfcUid(e.target.value)} placeholder="NFC-MEM-1020" className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="reg-nfc" value={regNfcUid} onChange={(e) => setRegNfcUid(e.target.value)} placeholder="NFC-MEM-1020" className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <div className="sm:col-span-3 pt-1">
                   <button type="submit" disabled={busy} className="btn-pill bg-[#FF7A2F] border-2 border-[#FF7A2F] text-[#24103F]">
@@ -651,7 +651,7 @@ export function FrontDeskDashboard({
             {filteredMembers.map((m) => (
               <section
                 key={m.userId}
-                className="rounded-[24px] bg-white border-2 border-[#E7DBFF] p-5 flex flex-col gap-3"
+                className="rounded-3xl bg-white border-2 border-[#E7DBFF] p-5 flex flex-col gap-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -767,7 +767,7 @@ export function FrontDeskDashboard({
               <form onSubmit={handleRecordPayment} className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
                   <label htmlFor="pay-member" className="text-[14px] font-semibold">Member</label>
-                  <select id="pay-member" value={payMemberId} onChange={(e) => setPayMemberId(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white">
+                  <select id="pay-member" value={payMemberId} onChange={(e) => setPayMemberId(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white">
                     {data.members.map((m) => (
                       <option key={m.userId} value={m.userId}>{m.fullName}</option>
                     ))}
@@ -775,11 +775,11 @@ export function FrontDeskDashboard({
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="pay-amt" className="text-[14px] font-semibold">Amount (₹)</label>
-                  <input id="pay-amt" type="number" min="1" required value={payAmount} onChange={(e) => setPayAmount(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="pay-amt" type="number" min="1" required value={payAmount} onChange={(e) => setPayAmount(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="pay-method" className="text-[14px] font-semibold">Method</label>
-                  <select id="pay-method" value={payMethod} onChange={(e) => setPayMethod(e.target.value as "UPI" | "Cash" | "Card")} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white">
+                  <select id="pay-method" value={payMethod} onChange={(e) => setPayMethod(e.target.value as "UPI" | "Cash" | "Card")} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white">
                     <option value="UPI">UPI</option>
                     <option value="Cash">Cash</option>
                     <option value="Card">Card</option>
@@ -787,7 +787,7 @@ export function FrontDeskDashboard({
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="pay-notes" className="text-[14px] font-semibold">Notes</label>
-                  <input id="pay-notes" value={payNotes} onChange={(e) => setPayNotes(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="pay-notes" value={payNotes} onChange={(e) => setPayNotes(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <button type="submit" disabled={busy} className="btn-pill bg-[#FF7A2F] border-2 border-[#FF7A2F] text-[#24103F] self-start">
                   Record paid receipt
@@ -835,17 +835,17 @@ export function FrontDeskDashboard({
               <form onSubmit={handleAddWalkIn} className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
                   <label htmlFor="walk-name" className="text-[14px] font-semibold">Visitor name</label>
-                  <input id="walk-name" required value={inqName} onChange={(e) => setInqName(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="walk-name" required value={inqName} onChange={(e) => setInqName(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="walk-phone" className="text-[14px] font-semibold">Phone</label>
-                  <input id="walk-phone" type="tel" required value={inqPhone} onChange={(e) => setInqPhone(e.target.value)} className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="walk-phone" type="tel" required value={inqPhone} onChange={(e) => setInqPhone(e.target.value)} className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <label htmlFor="walk-notes" className="text-[14px] font-semibold">Notes</label>
-                  <input id="walk-notes" value={inqNotes} onChange={(e) => setInqNotes(e.target.value)} placeholder="Evening strength floor tour" className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white" />
+                  <input id="walk-notes" value={inqNotes} onChange={(e) => setInqNotes(e.target.value)} placeholder="Evening strength floor tour" className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white" />
                 </div>
-                <label className="flex items-center gap-3 min-h-[44px] font-semibold text-[14px] cursor-pointer">
+                <label className="flex items-center gap-3 min-h-11 font-semibold text-[14px] cursor-pointer">
                   <input type="checkbox" checked={inqTrial} onChange={(e) => setInqTrial(e.target.checked)} className="w-5 h-5 accent-[#24103F]" />
                   Issue 3-day trial pass immediately
                 </label>

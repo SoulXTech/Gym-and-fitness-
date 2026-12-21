@@ -57,7 +57,7 @@ export function StatCard({
 }) {
   return (
     <div
-      className="rounded-[24px] p-5 text-[#24103F] flex-1 basis-[42%] sm:basis-[180px] min-w-[140px]"
+      className="rounded-3xl p-5 text-[#24103F] flex-1 basis-[42%] sm:basis-45 min-w-35"
       style={{ backgroundColor: bg }}
     >
       <p className="text-[15px] font-semibold leading-snug">{label}</p>
@@ -83,7 +83,7 @@ export function TintedPanel({
 }) {
   return (
     <section
-      className={`rounded-[24px] p-5 sm:p-6 text-[#24103F] flex flex-col gap-3 flex-[1_1_320px] ${
+      className={`rounded-3xl p-5 sm:p-6 text-[#24103F] flex flex-col gap-3 flex-[1_1_320px] ${
         bordered ? "border-2 border-[#E7DBFF]" : ""
       } ${className}`}
       style={{ backgroundColor: bg }}

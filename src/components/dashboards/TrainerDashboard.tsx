@@ -287,7 +287,7 @@ export function TrainerDashboard({ initialData }: { initialData: TrainerOverview
                 id="sess-member"
                 value={newMemberId}
                 onChange={(e) => setNewMemberId(e.target.value)}
-                className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white"
               >
                 {data.assignedMembers.map((m) => (
                   <option key={m.userId} value={m.userId}>
@@ -307,7 +307,7 @@ export function TrainerDashboard({ initialData }: { initialData: TrainerOverview
                 required
                 value={newDateTime}
                 onChange={(e) => setNewDateTime(e.target.value)}
-                className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white"
               />
             </div>
 
@@ -321,7 +321,7 @@ export function TrainerDashboard({ initialData }: { initialData: TrainerOverview
                 required
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
-                className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 bg-white"
+                className="min-h-11 rounded-xl border border-[#6b7194] px-3 bg-white"
               />
             </div>
 
@@ -384,7 +384,7 @@ export function TrainerDashboard({ initialData }: { initialData: TrainerOverview
                       setNotesDraft((prev) => ({ ...prev, [s.id]: e.target.value }))
                     }
                     placeholder="Add sets, weights, or form notes..."
-                    className="min-h-[44px] flex-1 rounded-[12px] border border-[#6b7194] px-3 bg-[#FAF8FF]"
+                    className="min-h-11 flex-1 rounded-xl border border-[#6b7194] px-3 bg-[#FAF8FF]"
                   />
                 </div>
               </div>

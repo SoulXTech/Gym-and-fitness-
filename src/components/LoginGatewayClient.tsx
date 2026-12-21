@@ -77,7 +77,7 @@ export function LoginGatewayClient() {
             <HeroAbstractArt />
           </div>
 
-          <h1 className="text-[52px] sm:text-[80px] font-extrabold tracking-[-0.045em] leading-[1]">
+          <h1 className="text-[52px] sm:text-[80px] font-extrabold tracking-[-0.045em] leading-none">
             Tap in.
             <br />
             Or look up.
@@ -105,7 +105,7 @@ export function LoginGatewayClient() {
         </section>
 
         {/* Right Sign-in & Clock-in/out Panel */}
-        <section className="flex flex-col justify-center gap-4 flex-[1_1_420px] p-6 sm:p-14 max-w-[640px] mx-auto w-full">
+        <section className="flex flex-col justify-center gap-4 flex-[1_1_420px] p-6 sm:p-14 max-w-160 mx-auto w-full">
           <h2 className="text-[34px] font-extrabold tracking-[-0.045em]">Sign in</h2>
 
           <form
@@ -128,7 +128,7 @@ export function LoginGatewayClient() {
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="ravi@irondesk.gym or 9845020001"
-                className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
+                className="min-h-11 rounded-xl border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
               />
             </div>
 
@@ -144,14 +144,14 @@ export function LoginGatewayClient() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="min-h-[44px] rounded-[12px] border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
+                className="min-h-11 rounded-xl border border-[#6b7194] px-3 text-[16px] bg-white text-[#24103F]"
               />
             </div>
 
             {errorMsg && (
               <p
                 role="alert"
-                className="rounded-[16px] bg-[#24103F] border-2 border-[#FF7A2F] text-white px-4 py-3 text-[14px] font-semibold"
+                className="rounded-2xl bg-[#24103F] border-2 border-[#FF7A2F] text-white px-4 py-3 text-[14px] font-semibold"
               >
                 {errorMsg}
               </p>
@@ -160,7 +160,7 @@ export function LoginGatewayClient() {
             {statusMsg && (
               <div
                 role="status"
-                className="rounded-[16px] bg-[#D5F2E3] border-2 border-[#24103F] px-4 py-3 text-[14px] font-semibold flex items-center gap-2"
+                className="rounded-2xl bg-[#D5F2E3] border-2 border-[#24103F] px-4 py-3 text-[14px] font-semibold flex items-center gap-2"
               >
                 <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>{statusMsg}</span>
@@ -195,11 +195,11 @@ export function LoginGatewayClient() {
             </div>
           </form>
 
-          <p className="text-[15px] leading-[1.5]">
+          <p className="text-[15px] leading-normal">
             Your role opens the right workspace: Admin, Front Desk, Trainer or Member.
           </p>
 
-          <div className="rounded-[24px] bg-[#E7DBFF] p-4 flex flex-col gap-2 mt-2">
+          <div className="rounded-3xl bg-[#E7DBFF] p-4 flex flex-col gap-2 mt-2">
             <p className="text-[13px] font-extrabold uppercase tracking-wide text-[#4B1D7A]">
               Demo quick-fill (password: irondesk123)
             </p>
@@ -214,7 +214,7 @@ export function LoginGatewayClient() {
                     setErrorMsg(null);
                     setStatusMsg(null);
                   }}
-                  className="btn-pill !min-h-[44px] !px-3.5 text-[13px] bg-white border-2 border-[#24103F] text-[#24103F] hover:bg-[#FFD9C2]"
+                  className="btn-pill !min-h-11 !px-3.5 text-[13px] bg-white border-2 border-[#24103F] text-[#24103F] hover:bg-[#FFD9C2]"
                 >
                   {acc.label}
                 </button>
