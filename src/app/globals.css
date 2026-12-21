@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+:root {
+  --plum: #24103F;
+  --violet: #4B1D7A;
+  --tangerine: #FF7A2F;
+  --lilac: #E7DBFF;
+  --mint: #9BE8C4;
+  --peach: #FFD9C2;
+  --pale-mint: #D5F2E3;
+  --emerald: #1F9D6B;
+  --bg: #FAF8FF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--plum);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--plum);
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.hh {
+  font-family: var(--font-lilita), cursive !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-shadow: 0 0.05em 0 rgba(0, 0, 0, 0.3);
+}
+
+.hh .w {
+  display: inline-block;
+  animation: hero-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.hero-art-layer {
+  transform-box: view-box;
+  transform-origin: 215px 200px;
+}
+
+@supports (animation-timeline: view()) {
+  .hero-art-layer {
+    animation: hero-spin linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 900px;
+  }
+
+  .hero-spin-1 { --spin-deg: 90deg; }
+  .hero-spin-2 { --spin-deg: -220deg; }
+  .hero-spin-3 { --spin-deg: 300deg; }
+  .hero-spin-4 { --spin-deg: -120deg; }
+
+  @keyframes hero-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(var(--spin-deg, 0deg)); }
+  }
+
+  .band-slide-text {
+    animation: band-slide linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  @keyframes band-slide {
+    from { transform: translateX(18%); }
+    to { transform: translateX(-18%); }
+  }
+
+  .rise-card {
+    animation: rise-card linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 85%;
+  }
+
+  @keyframes rise-card {
+    from {
+      transform: translateY(90px);
+      opacity: 0.2;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .barbell-section {
+    view-timeline-name: --barbell;
+    view-timeline-axis: block;
+  }
+
+  .plate-load {
+    animation: load-plate linear both;
+    animation-timeline: --barbell;
+  }
+
+  .plate-step-1 { animation-range: entry 15% entry 55%; }
+  .plate-step-2 { animation-range: entry 35% entry 75%; }
+  .plate-step-3 { animation-range: entry 55% entry 95%; }
+
+  @keyframes load-plate {
+    from {
+      transform: translateX(var(--plate-x, 0px));
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+
+/* JS fallback states when CSS scroll-driven animation-timeline is unsupported */
+.js-fallback-rise {
+  opacity: 0.2;
+  transform: translateY(64px);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.js-fallback-rise.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-fallback-plate {
+  opacity: 0;
+  transform: translateX(var(--plate-x, 0px));
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+.js-fallback-plate.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hh .w {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: 1 !important;
+  }
+  .rise-card,
+  .js-fallback-rise,
+  .plate-load,
+  .js-fallback-plate {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .band-slide-text,
+  .hero-art-layer {
+    transform: none !important;
+  }
+}
+
+/* Accessible focus outlines across dark and light backgrounds */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--tangerine);
+  outline-offset: 2px;
+}
+
+.btn-pill {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-pill:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dash-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .dash-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .dash-tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
