@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoUpdateSession, isDemoStoreActive } from "@/db/demo-store";
 import { withTransaction } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -15,6 +16,17 @@ export async function PATCH(
       status?: "upcoming" | "done" | "missed" | "cancelled";
       workoutNotes?: string;
     };
+
+    if (isDemoStoreActive()) {
+      demoUpdateSession({
+        id,
+        actorId: auth.user.id,
+        actorRole: auth.user.role,
+        status: body.status,
+        workoutNotes: body.workoutNotes,
+      });
+      return NextResponse.json({ ok: true });
+    }
 
     await withTransaction(async (client) => {
       const existing = await client.query<{

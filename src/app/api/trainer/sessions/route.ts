@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoCreateSession, demoGetFirstTrainerId, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -21,6 +22,24 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const title = (body.title || "Strength & Conditioning").trim();
+    const workoutNotes = (body.workoutNotes || "").trim() || null;
+
+    if (isDemoStoreActive()) {
+      const trainerId =
+        auth.user.role === "admin"
+          ? demoGetFirstTrainerId() ?? auth.user.id
+          : auth.user.id;
+      const id = demoCreateSession({
+        trainerId,
+        memberId: body.memberId,
+        scheduledFor: body.scheduledFor,
+        title,
+        workoutNotes,
+      });
+      return NextResponse.json({ ok: true, id }, { status: 201 });
+    }
+
     const row = await queryOne<{ id: string }>(
       `INSERT INTO training_sessions (trainer_id, member_id, scheduled_for, title, status, workout_notes)
        VALUES ($1, $2, $3, $4, 'upcoming', $5) RETURNING id`,
@@ -28,8 +47,8 @@ export async function POST(req: NextRequest) {
         auth.user.id,
         body.memberId,
         body.scheduledFor,
-        (body.title || "Strength & Conditioning").trim(),
-        (body.workoutNotes || "").trim() || null,
+        title,
+        workoutNotes,
       ]
     );
 

@@ -1,4 +1,5 @@
 import { queryOne } from "@/db/pool";
+import { demoRecordAttendance, isDemoStoreActive } from "@/db/demo-store";
 import type { UserRole } from "@/lib/auth/session";
 
 export type AttendanceMethod = "nfc" | "face" | "password" | "desk";
@@ -38,6 +39,9 @@ export async function recordAttendanceEvent(params: {
   deviceId?: string | null;
   overrideAccess?: boolean;
 }): Promise<AttendanceResult> {
+  if (isDemoStoreActive()) {
+    return demoRecordAttendance(params);
+  }
   const {
     userId,
     method,

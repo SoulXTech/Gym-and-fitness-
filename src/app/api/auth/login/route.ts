@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoFindUserByIdentifier, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { normalizePhone, verifyPassword } from "@/lib/auth/password";
 import {
@@ -36,18 +37,32 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const isEmail = rawIdentifier.includes("@");
-    const user = isEmail
-      ? await queryOne<LoginUserRow>(
-          `SELECT id, full_name, email, phone, password_hash, role, is_active
-           FROM users WHERE LOWER(email) = LOWER($1)`,
-          [rawIdentifier]
-        )
-      : await queryOne<LoginUserRow>(
-          `SELECT id, full_name, email, phone, password_hash, role, is_active
-           FROM users WHERE phone = $1`,
-          [normalizePhone(rawIdentifier)]
-        );
+    const user: LoginUserRow | null = isDemoStoreActive()
+      ? (() => {
+          const demo = demoFindUserByIdentifier(rawIdentifier);
+          return demo
+            ? {
+                id: demo.id,
+                full_name: demo.fullName,
+                email: demo.email,
+                phone: demo.phone,
+                password_hash: demo.passwordHash,
+                role: demo.role,
+                is_active: demo.isActive,
+              }
+            : null;
+        })()
+      : rawIdentifier.includes("@")
+        ? await queryOne<LoginUserRow>(
+            `SELECT id, full_name, email, phone, password_hash, role, is_active
+             FROM users WHERE LOWER(email) = LOWER($1)`,
+            [rawIdentifier]
+          )
+        : await queryOne<LoginUserRow>(
+            `SELECT id, full_name, email, phone, password_hash, role, is_active
+             FROM users WHERE phone = $1`,
+            [normalizePhone(rawIdentifier)]
+          );
 
     if (!user || !verifyPassword(password, user.password_hash)) {
       return NextResponse.json(

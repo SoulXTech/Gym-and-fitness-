@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoUpdateStaff, isDemoStoreActive } from "@/db/demo-store";
 import { withTransaction } from "@/db/pool";
 import { requireApiAuth, StaffPermissions } from "@/lib/auth/session";
 
@@ -18,6 +19,11 @@ export async function PATCH(
       shiftLabel?: string;
       permissions?: Partial<StaffPermissions>;
     };
+
+    if (isDemoStoreActive()) {
+      demoUpdateStaff(id, body);
+      return NextResponse.json({ ok: true });
+    }
 
     await withTransaction(async (client) => {
       if (body.role !== undefined || body.isActive !== undefined) {

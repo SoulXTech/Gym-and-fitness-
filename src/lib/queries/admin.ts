@@ -1,4 +1,5 @@
 import { query, queryOne } from "@/db/pool";
+import { demoGetAdminOverview, isDemoStoreActive } from "@/db/demo-store";
 import type { StaffPermissions, UserRole } from "@/lib/auth/session";
 import { getPublicGymData, GymSettings, PlanRecord } from "./public";
 
@@ -86,6 +87,9 @@ const CHART_COLORS = ["#FF7A2F", "#4B1D7A", "#1F9D6B"];
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 export async function getAdminOverview(): Promise<AdminOverviewData> {
+  if (isDemoStoreActive()) {
+    return demoGetAdminOverview();
+  }
   const { settings } = await getPublicGymData();
 
   const activeRow = await queryOne<{ cnt: number }>(

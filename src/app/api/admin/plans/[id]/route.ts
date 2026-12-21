@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoUpdatePlan, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -22,6 +23,11 @@ export async function PATCH(
       cardTheme?: "white" | "tangerine" | "violet";
       isActive?: boolean;
     };
+
+    if (isDemoStoreActive()) {
+      demoUpdatePlan(Number(id), body);
+      return NextResponse.json({ ok: true });
+    }
 
     await queryOne(
       `UPDATE plans SET

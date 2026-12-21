@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoUpdateSettings, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -19,6 +20,11 @@ export async function PATCH(req: NextRequest) {
       faceLivenessRequired?: boolean;
       faceMinConfidence?: number;
     };
+
+    if (isDemoStoreActive()) {
+      demoUpdateSettings(body);
+      return NextResponse.json({ ok: true });
+    }
 
     await queryOne(
       `UPDATE gym_settings SET

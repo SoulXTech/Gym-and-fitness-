@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
+import { demoRegisterMember, isDemoStoreActive } from "@/db/demo-store";
 import { withTransaction } from "@/db/pool";
 import { hashPassword, normalizePhone } from "@/lib/auth/password";
 import { requireApiAuth } from "@/lib/auth/session";
@@ -34,6 +35,24 @@ export async function POST(req: NextRequest) {
         { error: "Full name and valid phone number are required." },
         { status: 400 }
       );
+    }
+
+    if (isDemoStoreActive()) {
+      const createdUserId = demoRegisterMember({
+        fullName,
+        phone,
+        email,
+        password,
+        age: body.age,
+        goal: body.goal,
+        planId: body.planId,
+        trainerId: body.trainerId,
+        paymentMethod: body.paymentMethod,
+        paymentStatus: body.paymentStatus,
+        nfcUid: body.nfcUid,
+        inquiryId: body.inquiryId,
+      });
+      return NextResponse.json({ ok: true, userId: createdUserId }, { status: 201 });
     }
 
     const createdUserId = await withTransaction(async (client) => {

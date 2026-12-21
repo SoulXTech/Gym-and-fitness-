@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoCreatePlan, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -22,6 +23,21 @@ export async function POST(req: NextRequest) {
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     if (!name || !slug) {
       return NextResponse.json({ error: "Plan name is required." }, { status: 400 });
+    }
+
+    if (isDemoStoreActive()) {
+      const id = demoCreatePlan({
+        name,
+        slug,
+        priceInr: Math.max(0, Number(body.priceInr || 0)),
+        billingLabel: (body.billingLabel || "per cycle").trim(),
+        durationDays: Math.max(1, Number(body.durationDays || 30)),
+        ptSessionsIncluded: Math.max(0, Number(body.ptSessionsIncluded || 0)),
+        freezeDaysAllowed: Math.max(0, Number(body.freezeDaysAllowed || 0)),
+        features: body.features?.length ? body.features : ["Full floor access"],
+        cardTheme: body.cardTheme || "white",
+      });
+      return NextResponse.json({ ok: true, id }, { status: 201 });
     }
 
     const row = await queryOne<{ id: number }>(

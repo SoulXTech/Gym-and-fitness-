@@ -1,5 +1,12 @@
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import {
+  demoFindNetworkReaderDevice,
+  demoFindNfcUser,
+  demoGetRecentAttendanceEvents,
+  demoTouchDeviceHeartbeat,
+  isDemoStoreActive,
+} from "@/db/demo-store";
 import { query, queryOne } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 import { recordAttendanceEvent } from "@/lib/hardware/access";
@@ -18,11 +25,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const device = await queryOne<{ id: string; name: string; is_active: boolean }>(
-      `SELECT id, name, is_active FROM hardware_devices
-       WHERE device_type = 'network_reader' AND api_key_hash = $1`,
-      [sha256Hex(readerKey)]
-    );
+    const device = isDemoStoreActive()
+      ? (() => {
+          const d = demoFindNetworkReaderDevice(readerKey);
+          return d ? { id: d.id, name: d.name, is_active: d.isActive } : null;
+        })()
+      : await queryOne<{ id: string; name: string; is_active: boolean }>(
+          `SELECT id, name, is_active FROM hardware_devices
+           WHERE device_type = 'network_reader' AND api_key_hash = $1`,
+          [sha256Hex(readerKey)]
+        );
 
     if (!device || !device.is_active) {
       return NextResponse.json(
@@ -31,10 +43,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await queryOne(
-      `UPDATE hardware_devices SET last_heartbeat_at = NOW() WHERE id = $1 RETURNING id`,
-      [device.id]
-    );
+    if (isDemoStoreActive()) {
+      demoTouchDeviceHeartbeat(device.id);
+    } else {
+      await queryOne(
+        `UPDATE hardware_devices SET last_heartbeat_at = NOW() WHERE id = $1 RETURNING id`,
+        [device.id]
+      );
+    }
 
     const body = (await req.json()) as {
       cardUid?: string;
@@ -45,10 +61,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "cardUid is required" }, { status: 400 });
     }
 
-    const cred = await queryOne<{ user_id: string }>(
-      `SELECT user_id FROM nfc_credentials WHERE UPPER(card_uid) = $1 AND is_active = true`,
-      [cardUid]
-    );
+    const cred = isDemoStoreActive()
+      ? (() => {
+          const m = demoFindNfcUser(cardUid);
+          return m && m.cred_active ? { user_id: m.user_id } : null;
+        })()
+      : await queryOne<{ user_id: string }>(
+          `SELECT user_id FROM nfc_credentials WHERE UPPER(card_uid) = $1 AND is_active = true`,
+          [cardUid]
+        );
     if (!cred) {
       return NextResponse.json(
         { error: `Unregistered NFC card ${cardUid}` },
@@ -78,6 +99,10 @@ export async function POST(req: NextRequest) {
 export async function GET() {
   const auth = await requireApiAuth(["admin", "front_desk"]);
   if (auth.error) return auth.error;
+
+  if (isDemoStoreActive()) {
+    return NextResponse.json({ events: demoGetRecentAttendanceEvents(12) });
+  }
 
   const events = await query(
     `SELECT al.id, u.full_name, al.actor_role, al.direction, al.method,

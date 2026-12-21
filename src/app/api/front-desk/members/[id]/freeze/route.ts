@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoFreezeMember, isDemoStoreActive } from "@/db/demo-store";
 import { withTransaction } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -18,6 +19,11 @@ export async function POST(
 
     const action = body.action || "freeze";
     const days = Math.min(90, Math.max(1, Number(body.days || 14)));
+
+    if (isDemoStoreActive()) {
+      demoFreezeMember({ memberId, action, days });
+      return NextResponse.json({ ok: true });
+    }
 
     await withTransaction(async (client) => {
       const res = await client.query<{

@@ -1,4 +1,5 @@
 import { query, queryOne } from "@/db/pool";
+import { demoGetFrontDeskOverview, isDemoStoreActive } from "@/db/demo-store";
 
 export interface FrontDeskOverviewData {
   stats: {
@@ -84,6 +85,9 @@ export interface FrontDeskOverviewData {
 }
 
 export async function getFrontDeskOverview(): Promise<FrontDeskOverviewData> {
+  if (isDemoStoreActive()) {
+    return demoGetFrontDeskOverview();
+  }
   const insideRow = await queryOne<{ cnt: number }>(
     `SELECT COUNT(*)::int AS cnt FROM (
        SELECT DISTINCT ON (user_id) user_id, direction

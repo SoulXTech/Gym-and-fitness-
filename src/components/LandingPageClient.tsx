@@ -257,6 +257,12 @@ export function LandingPageClient({ settings, plans }: LandingPageClientProps) {
             </a>
             <Link
               href="/login"
+              className="hidden sm:inline-flex min-h-11 min-w-11 justify-center items-center font-semibold text-[#9BE8C4] hover:underline"
+            >
+              Live demo
+            </Link>
+            <Link
+              href="/login"
               className="btn-pill bg-[#FF7A2F] border-2 border-[#FF7A2F] text-[#24103F] hover:bg-[#ff8e4d] no-underline hover:no-underline"
             >
               Member login

@@ -1,4 +1,5 @@
 import { hasDatabaseUrl, query, queryOne } from "@/db/pool";
+import { demoGetPublicData, isDemoStoreActive } from "@/db/demo-store";
 
 export interface GymSettings {
   gym_name: string;
@@ -91,9 +92,8 @@ export async function getPublicGymData(): Promise<{
   settings: GymSettings;
   plans: PlanRecord[];
 }> {
-  if (!hasDatabaseUrl()) {
-    console.warn("DATABASE_URL is not configured; serving fallback landing data.");
-    return { settings: FALLBACK_SETTINGS, plans: FALLBACK_PLANS };
+  if (isDemoStoreActive() || !hasDatabaseUrl()) {
+    return demoGetPublicData();
   }
 
   try {

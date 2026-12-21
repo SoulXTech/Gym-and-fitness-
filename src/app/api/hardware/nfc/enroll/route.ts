@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoEnrollNfc, demoRemoveNfc, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -24,6 +25,20 @@ export async function POST(req: NextRequest) {
         { error: "User and NFC card UID are required." },
         { status: 400 }
       );
+    }
+
+    if (isDemoStoreActive()) {
+      const outcome = demoEnrollNfc({ userId, cardUid, label, readerType });
+      if ("conflict" in outcome) {
+        return NextResponse.json(
+          { error: `Card ${cardUid} is already assigned to another account.` },
+          { status: 409 }
+        );
+      }
+      return NextResponse.json({
+        ok: true,
+        message: `NFC card ${cardUid} assigned.`,
+      });
     }
 
     const conflict = await queryOne<{ user_id: string }>(
@@ -80,6 +95,11 @@ export async function DELETE(req: NextRequest) {
   const cardUid = (req.nextUrl.searchParams.get("cardUid") || "").trim().toUpperCase();
   if (!cardUid) {
     return NextResponse.json({ error: "cardUid is required" }, { status: 400 });
+  }
+
+  if (isDemoStoreActive()) {
+    demoRemoveNfc(cardUid);
+    return NextResponse.json({ ok: true, message: `NFC card ${cardUid} removed.` });
   }
 
   await queryOne(

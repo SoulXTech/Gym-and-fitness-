@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
+import { demoCreateInquiry, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { normalizePhone } from "@/lib/auth/password";
 
@@ -33,6 +34,36 @@ export async function POST(req: NextRequest) {
     }
 
     const isTrial = interest.toLowerCase().includes("trial");
+
+    if (isDemoStoreActive()) {
+      const { row, trialDays } = demoCreateInquiry({
+        name,
+        phone,
+        email,
+        interest,
+        notes,
+        source: "website",
+        forceTrial: isTrial,
+      });
+      return NextResponse.json(
+        {
+          inquiry: {
+            id: row.id,
+            name: row.name,
+            interest: row.interest,
+            status: row.status,
+            trial_pass_code: row.trialPassCode,
+            trial_expires_at: row.trialExpiresAt,
+          },
+          trialDays,
+          message: row.trialPassCode
+            ? `Your ${trialDays}-day free trial pass (${row.trialPassCode}) is ready! Show it at the front desk.`
+            : "Thanks! Our front desk team will call you shortly.",
+        },
+        { status: 201 }
+      );
+    }
+
     const settings = await queryOne<{ trial_days: number }>(
       "SELECT trial_days FROM gym_settings WHERE id = 1"
     );

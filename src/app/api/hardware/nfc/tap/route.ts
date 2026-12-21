@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoFindNfcUser, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { attachSessionCookie, roleHomePath, UserRole } from "@/lib/auth/session";
 import { recordAttendanceEvent } from "@/lib/hardware/access";
@@ -31,14 +32,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const match = await queryOne<NfcUserRow>(
-      `SELECT nc.user_id, u.full_name, u.role, u.is_active AS user_active,
-              nc.is_active AS cred_active, nc.card_uid
-       FROM nfc_credentials nc
-       JOIN users u ON u.id = nc.user_id
-       WHERE UPPER(nc.card_uid) = $1`,
-      [cardUid]
-    );
+    const match = isDemoStoreActive()
+      ? demoFindNfcUser(cardUid)
+      : await queryOne<NfcUserRow>(
+          `SELECT nc.user_id, u.full_name, u.role, u.is_active AS user_active,
+                  nc.is_active AS cred_active, nc.card_uid
+           FROM nfc_credentials nc
+           JOIN users u ON u.id = nc.user_id
+           WHERE UPPER(nc.card_uid) = $1`,
+          [cardUid]
+        );
 
     if (!match || !match.user_active || !match.cred_active) {
       return NextResponse.json(

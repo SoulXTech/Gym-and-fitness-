@@ -1,16 +1,15 @@
 import { NextResponse } from "next/server";
 import { hasDatabaseUrl, queryOne } from "@/db/pool";
+import { isDemoStoreActive } from "@/db/demo-store";
 
 export async function GET() {
-  if (!hasDatabaseUrl()) {
-    return NextResponse.json(
-      {
-        ok: false,
-        configured: false,
-        error: "DATABASE_URL (or POSTGRES_URL) is not set in environment variables.",
-      },
-      { status: 503 }
-    );
+  if (isDemoStoreActive()) {
+    return NextResponse.json({
+      ok: true,
+      configured: hasDatabaseUrl(),
+      mode: "demo",
+      database: "in-memory-demo",
+    });
   }
 
   try {
@@ -18,6 +17,7 @@ export async function GET() {
     return NextResponse.json({
       ok: row?.ok === 1,
       configured: true,
+      mode: "postgresql",
       database: "postgresql",
     });
   } catch (err) {

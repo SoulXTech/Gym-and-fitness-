@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
+import { demoRenewMember, isDemoStoreActive } from "@/db/demo-store";
 import { withTransaction } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -17,6 +18,16 @@ export async function POST(
       method?: "UPI" | "Cash" | "Card";
       recordPayment?: boolean;
     };
+
+    if (isDemoStoreActive()) {
+      const demoRes = demoRenewMember({
+        memberId,
+        planId: body.planId,
+        method: body.method,
+        recordPayment: body.recordPayment,
+      });
+      return NextResponse.json({ ok: true, ...demoRes });
+    }
 
     const result = await withTransaction(async (client) => {
       const mpRes = await client.query<{ plan_id: number | null; expires_at: string }>(

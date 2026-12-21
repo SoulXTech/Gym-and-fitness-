@@ -1,5 +1,13 @@
 import { randomBytes } from "node:crypto";
 import { query, queryOne } from "@/db/pool";
+import {
+  demoCreateLivenessChallenge,
+  demoDeleteFace,
+  demoEnrollFace,
+  demoMatchFace,
+  demoVerifyLiveness,
+  isDemoStoreActive,
+} from "@/db/demo-store";
 import type { UserRole } from "@/lib/auth/session";
 import {
   cosineSimilarity,
@@ -24,6 +32,9 @@ const CHALLENGE_PROMPTS: Record<LivenessChallengeType, string> = {
 };
 
 export async function createLivenessChallenge() {
+  if (isDemoStoreActive()) {
+    return demoCreateLivenessChallenge();
+  }
   const types: LivenessChallengeType[] = ["turn_left", "blink_twice", "nod"];
   const challengeType = types[Math.floor(Math.random() * types.length)];
   const nonce = randomBytes(12).toString("hex");
@@ -54,6 +65,9 @@ export async function verifyAndConsumeLiveness(
   challengeId: string | undefined,
   proof: LivenessProof | undefined
 ): Promise<{ ok: boolean; error?: string }> {
+  if (isDemoStoreActive()) {
+    return demoVerifyLiveness(challengeId, proof);
+  }
   const settings = await queryOne<{ face_liveness_required: boolean }>(
     "SELECT face_liveness_required FROM gym_settings WHERE id = 1"
   );
@@ -112,6 +126,9 @@ export async function enrollFaceTemplate(params: {
   livenessProof?: LivenessProof;
   enrolledBy: string;
 }) {
+  if (isDemoStoreActive()) {
+    return demoEnrollFace(params);
+  }
   if (!params.consentGiven) {
     throw new Error("Explicit member consent is required before storing face data.");
   }
@@ -155,6 +172,10 @@ export async function enrollFaceTemplate(params: {
 }
 
 export async function deleteFaceTemplate(userId: string, actorId: string) {
+  if (isDemoStoreActive()) {
+    demoDeleteFace(userId);
+    return;
+  }
   await queryOne(
     `DELETE FROM biometric_profiles WHERE user_id = $1 RETURNING user_id`,
     [userId]
@@ -185,6 +206,9 @@ export async function matchFaceDescriptor(params: {
   | { matched: true; userId: string; fullName: string; role: UserRole; confidence: number }
   | { matched: false; error: string; bestScore?: number }
 > {
+  if (isDemoStoreActive()) {
+    return demoMatchFace(params);
+  }
   if (!Array.isArray(params.descriptor) || params.descriptor.length !== FACE_DESCRIPTOR_LENGTH) {
     return { matched: false, error: "Invalid face capture payload." };
   }

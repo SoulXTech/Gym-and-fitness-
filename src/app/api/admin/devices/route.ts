@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { demoCreateDevice, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -23,6 +24,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: "Device name and location are required." },
         { status: 400 }
+      );
+    }
+
+    if (isDemoStoreActive()) {
+      const created = demoCreateDevice({
+        name,
+        deviceType,
+        location,
+        endpointOrPort: (body.endpointOrPort || "").trim() || null,
+      });
+      return NextResponse.json(
+        { ok: true, id: created.id, generatedApiKey: created.generatedApiKey },
+        { status: 201 }
       );
     }
 

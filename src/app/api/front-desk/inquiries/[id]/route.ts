@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
+import { demoUpdateInquiry, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -16,6 +17,11 @@ export async function PATCH(
       action?: "issue_trial" | "advance_day" | "update_status";
       status?: "new" | "trial_active" | "contacted" | "converted" | "closed";
     };
+
+    if (isDemoStoreActive()) {
+      demoUpdateInquiry({ id, action: body.action, status: body.status });
+      return NextResponse.json({ ok: true });
+    }
 
     if (body.action === "issue_trial") {
       const settings = await queryOne<{ trial_days: number }>(

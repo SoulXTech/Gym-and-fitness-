@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { hasDatabaseUrl, queryOne } from "@/db/pool";
+import { demoFindUserById, isDemoStoreActive } from "@/db/demo-store";
 
 export type UserRole = "admin" | "front_desk" | "trainer" | "member";
 
@@ -141,12 +142,26 @@ interface DbSessionRow {
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
-  if (!hasDatabaseUrl()) return null;
   const store = await cookies();
   const raw = store.get(SESSION_COOKIE_NAME)?.value;
   if (!raw) return null;
   const payload = verifySessionToken(raw);
   if (!payload) return null;
+
+  if (isDemoStoreActive()) {
+    const demoUser = demoFindUserById(payload.uid);
+    if (!demoUser || !demoUser.isActive) return null;
+    return {
+      id: demoUser.id,
+      fullName: demoUser.fullName,
+      email: demoUser.email,
+      phone: demoUser.phone,
+      role: demoUser.role,
+      permissions: demoUser.permissions,
+    };
+  }
+
+  if (!hasDatabaseUrl()) return null;
 
   try {
     const row = await queryOne<DbSessionRow>(

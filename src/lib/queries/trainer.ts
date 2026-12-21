@@ -1,4 +1,5 @@
 import { query, queryOne } from "@/db/pool";
+import { demoGetTrainerOverview, isDemoStoreActive } from "@/db/demo-store";
 
 export interface TrainerOverviewData {
   trainer: {
@@ -46,6 +47,9 @@ export interface TrainerOverviewData {
 export async function getTrainerOverview(
   trainerId: string
 ): Promise<TrainerOverviewData> {
+  if (isDemoStoreActive()) {
+    return demoGetTrainerOverview(trainerId);
+  }
   const trainerRow = await queryOne<{
     id: string;
     full_name: string;

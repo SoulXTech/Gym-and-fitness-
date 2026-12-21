@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { demoCreateStaff, isDemoStoreActive } from "@/db/demo-store";
 import { withTransaction } from "@/db/pool";
 import { hashPassword, normalizePhone } from "@/lib/auth/password";
 import { requireApiAuth, StaffPermissions } from "@/lib/auth/session";
@@ -30,6 +31,20 @@ export async function POST(req: NextRequest) {
         { error: "Staff name and valid phone are required." },
         { status: 400 }
       );
+    }
+
+    if (isDemoStoreActive()) {
+      const id = demoCreateStaff({
+        fullName,
+        email,
+        phone,
+        password,
+        role,
+        specialty: (body.specialty || "").trim() || null,
+        shiftLabel: (body.shiftLabel || "").trim() || null,
+        permissions: body.permissions || {},
+      });
+      return NextResponse.json({ ok: true, id }, { status: 201 });
     }
 
     const userId = await withTransaction(async (client) => {

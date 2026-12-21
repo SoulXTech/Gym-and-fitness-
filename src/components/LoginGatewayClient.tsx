@@ -28,7 +28,11 @@ export function LoginGatewayClient() {
   const [faceOpen, setFaceOpen] = useState(false);
   const [nfcOpen, setNfcOpen] = useState(false);
 
-  async function submitCredentials(clockDirection?: "in" | "out") {
+  async function submitCredentials(
+    clockDirection?: "in" | "out",
+    overrideIdentifier?: string,
+    overridePassword?: string
+  ) {
     setErrorMsg(null);
     setStatusMsg(null);
     setBusy(true);
@@ -36,7 +40,11 @@ export function LoginGatewayClient() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ identifier, password, clockDirection }),
+        body: JSON.stringify({
+          identifier: overrideIdentifier ?? identifier,
+          password: overridePassword ?? password,
+          clockDirection,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -201,20 +209,23 @@ export function LoginGatewayClient() {
 
           <div className="rounded-3xl bg-[#E7DBFF] p-4 flex flex-col gap-2 mt-2">
             <p className="text-[13px] font-extrabold uppercase tracking-wide text-[#4B1D7A]">
-              Demo quick-fill (password: irondesk123)
+              One-click demo showcase (password: irondesk123)
+            </p>
+            <p className="text-[13px] text-[#24103F]">
+              Jump straight into any role dashboard, or test Face Login and NFC tap on the left.
             </p>
             <div className="flex flex-wrap gap-2">
               {DEMO_ACCOUNTS.map((acc) => (
                 <button
                   key={acc.id}
                   type="button"
+                  disabled={busy}
                   onClick={() => {
                     setIdentifier(acc.id);
                     setPassword("irondesk123");
-                    setErrorMsg(null);
-                    setStatusMsg(null);
+                    void submitCredentials(undefined, acc.id, "irondesk123");
                   }}
-                  className="btn-pill !min-h-11 !px-3.5 text-[13px] bg-white border-2 border-[#24103F] text-[#24103F] hover:bg-[#FFD9C2]"
+                  className="btn-pill !min-h-11 !px-3.5 text-[13px] bg-white border-2 border-[#24103F] text-[#24103F] hover:bg-[#FFD9C2] disabled:opacity-60"
                 >
                   {acc.label}
                 </button>

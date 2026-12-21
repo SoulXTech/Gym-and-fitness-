@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
+import { demoRecordPayment, isDemoStoreActive } from "@/db/demo-store";
 import { queryOne } from "@/db/pool";
 import { requireApiAuth } from "@/lib/auth/session";
 
@@ -19,6 +20,10 @@ export async function POST(req: NextRequest) {
     };
 
     if (body.paymentId) {
+      if (isDemoStoreActive()) {
+        demoRecordPayment({ paymentId: body.paymentId, method: body.method });
+        return NextResponse.json({ ok: true });
+      }
       await queryOne(
         `UPDATE payments
          SET status = 'paid', paid_at = NOW(), method = COALESCE($2, method), recorded_by = $3
@@ -32,6 +37,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: "Member and positive amount are required." },
         { status: 400 }
+      );
+    }
+
+    if (isDemoStoreActive()) {
+      const outcome = demoRecordPayment({
+        memberId: body.memberId,
+        planId: body.planId,
+        amountInr: body.amountInr,
+        method: body.method,
+        status: body.status,
+        notes: body.notes,
+      });
+      return NextResponse.json(
+        { ok: true, id: outcome.updated ? undefined : outcome.id, receiptNumber: outcome.updated ? undefined : outcome.receiptNumber },
+        { status: 201 }
       );
     }
 
