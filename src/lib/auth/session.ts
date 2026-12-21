@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { queryOne } from "@/db/pool";
+import { hasDatabaseUrl, queryOne } from "@/db/pool";
 
 export type UserRole = "admin" | "front_desk" | "trainer" | "member";
 
@@ -141,43 +141,48 @@ interface DbSessionRow {
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
+  if (!hasDatabaseUrl()) return null;
   const store = await cookies();
   const raw = store.get(SESSION_COOKIE_NAME)?.value;
   if (!raw) return null;
   const payload = verifySessionToken(raw);
   if (!payload) return null;
 
-  const row = await queryOne<DbSessionRow>(
-    `SELECT u.id, u.full_name, u.email, u.phone, u.role, u.is_active,
-            sp.can_register_members, sp.can_log_payments, sp.can_freeze_renew,
-            sp.can_enroll_hardware, sp.can_manage_trials, sp.can_override_access,
-            sp.can_manage_plans, sp.can_manage_staff
-     FROM users u
-     LEFT JOIN staff_permissions sp ON sp.user_id = u.id
-     WHERE u.id = $1`,
-    [payload.uid]
-  );
+  try {
+    const row = await queryOne<DbSessionRow>(
+      `SELECT u.id, u.full_name, u.email, u.phone, u.role, u.is_active,
+              sp.can_register_members, sp.can_log_payments, sp.can_freeze_renew,
+              sp.can_enroll_hardware, sp.can_manage_trials, sp.can_override_access,
+              sp.can_manage_plans, sp.can_manage_staff
+       FROM users u
+       LEFT JOIN staff_permissions sp ON sp.user_id = u.id
+       WHERE u.id = $1`,
+      [payload.uid]
+    );
 
-  if (!row || !row.is_active) return null;
+    if (!row || !row.is_active) return null;
 
-  const isAdmin = row.role === "admin";
-  return {
-    id: row.id,
-    fullName: row.full_name,
-    email: row.email,
-    phone: row.phone,
-    role: row.role,
-    permissions: {
-      can_register_members: isAdmin || Boolean(row.can_register_members),
-      can_log_payments: isAdmin || Boolean(row.can_log_payments),
-      can_freeze_renew: isAdmin || Boolean(row.can_freeze_renew),
-      can_enroll_hardware: isAdmin || Boolean(row.can_enroll_hardware),
-      can_manage_trials: isAdmin || Boolean(row.can_manage_trials),
-      can_override_access: isAdmin || Boolean(row.can_override_access),
-      can_manage_plans: isAdmin || Boolean(row.can_manage_plans),
-      can_manage_staff: isAdmin || Boolean(row.can_manage_staff),
-    },
-  };
+    const isAdmin = row.role === "admin";
+    return {
+      id: row.id,
+      fullName: row.full_name,
+      email: row.email,
+      phone: row.phone,
+      role: row.role,
+      permissions: {
+        can_register_members: isAdmin || Boolean(row.can_register_members),
+        can_log_payments: isAdmin || Boolean(row.can_log_payments),
+        can_freeze_renew: isAdmin || Boolean(row.can_freeze_renew),
+        can_enroll_hardware: isAdmin || Boolean(row.can_enroll_hardware),
+        can_manage_trials: isAdmin || Boolean(row.can_manage_trials),
+        can_override_access: isAdmin || Boolean(row.can_override_access),
+        can_manage_plans: isAdmin || Boolean(row.can_manage_plans),
+        can_manage_staff: isAdmin || Boolean(row.can_manage_staff),
+      },
+    };
+  } catch {
+    return null;
+  }
 }
 
 export async function requireApiAuth(

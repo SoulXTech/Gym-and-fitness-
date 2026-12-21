@@ -19,12 +19,10 @@ function loadEnvLocal() {
 loadEnvLocal();
 
 import { getPool } from "./pool";
+import { SCHEMA_SQL } from "./schema-sql";
 
 export async function runSchemaSetup() {
-  const schemaPath = path.join(process.cwd(), "src", "db", "schema.sql");
-  const sql = fs.readFileSync(schemaPath, "utf8");
-  const pool = getPool();
-  await pool.query(sql);
+  await getPool().query(SCHEMA_SQL);
 }
 
 if (require.main === module) {
